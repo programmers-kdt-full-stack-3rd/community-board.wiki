@@ -1,3 +1,3 @@
-- [Proeject Info](Project-Info
+- [Proeject Info](Project-Info)
 - [ERD 설계](ERD-Design)
 - [MVP 설계](MVP-Design)
