@@ -4,19 +4,19 @@
 
 ## 주요 기능
 
-1. 회원 가입 및 로그인
+**1. 회원 가입 및 로그인**
    
    - 사용자 계정을 생성하고 로그인 할 수 있습니다.
   
-2. 게시글 작성, 검색, 수정, 삭제
+**2. 게시글 작성, 검색, 수정, 삭제**
   
    - 사용자는 게시글을 작성, 검색, 수정, 삭제 할 수 있습니다.
   
-3. 댓글 작성, 수정, 삭제
+**3. 댓글 작성, 수정, 삭제**
   
    - 사용자는 게시글에 댓글을 작성, 수정, 삭제 할 수 있습니다.
   
-4. 게시글, 댓글 추천
+**4. 게시글, 댓글 추천**
   
    - 게시글, 댓글을 추천 할 수 있습니다.
 
@@ -52,3 +52,32 @@
   - 게시글 추천 : 사용자가 게시글을 추천 합니다.
   
   - 댓글 추천 : 사용자가 댓글을 추천 합니다.
+
+## 기술 스택
+### **Frontend**
+<img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=React&logoColor=white">
+<img src="https://img.shields.io/badge/React Router-CA4245?style=for-the-badge&logo=React Router&logoColor=white">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=TypeScript&logoColor=white">
+
+### **Backend**
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=Node.js&logoColor=white">
+<img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=Express&logoColor=white">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=TypeScript&logoColor=white">
+
+### **인증**
+<img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON Web Tokens&logoColor=white">
+
+## **프로젝트 구조**
+```
+📦 community-board
+┣ 📂 client # FE 폴더
+┃ ┣ 📂 src
+┃ ┃ ┣ 📂 assets # 렌더링 할 사진 파일 저장
+┃ ┃ ┗ 📂 component # 각 기능별 컴포넌트 저장
+┃ ┗ 📜 app.tsx # client main
+┣ 📂 server # BE 폴더
+┃ ┣ 📂 controller # 기능 구현
+┃ ┣ 📂 route # 라우팅
+┃ ┗ 📂 utils # 기타 기능을 가진 파일들
+┗ 📂 sql # DB sql 파일 저장
+```
