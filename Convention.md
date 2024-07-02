@@ -117,7 +117,7 @@ Fixes: #45
 > 리뷰어가 특별히 봐주었으면 하는 부분이 있다면 작성해주세요
 ```
 
-# Issue Naming Convention
+# Issue Convention
 
 ## 기능 요청 이슈
 
