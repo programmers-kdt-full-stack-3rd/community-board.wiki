@@ -25,7 +25,7 @@
 
    - POST : /api/user/join
      - 설명 : 회원가입
-     - Request : {email, password}
+     - Request : {email, password, nickname}
      - Response : { x }
    - POST : /api/user/login
      - 설명 : 로그인
