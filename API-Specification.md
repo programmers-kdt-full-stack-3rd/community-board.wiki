@@ -1,25 +1,27 @@
 # API Spec
 
+해야할 일
+
 1. 게시판 API
 
-- 게시글 생성 (POST) - Request : {title, content} - Response : { x }
-- 게시글 열람 (GET)
-  - 게시글 목록
-    - Pagenation 사용 ( 1페이지에 10개 )
-    - Request : {index(요청하는 페이지 인덱스), perPage(인덱스 당 최대 게시글 개수), keyword(검색어)}
-    - Response : {post_id, title, created_at, likes}의 array, 댓글 array
-  - 게시글 내용
-    - Request : {post_id}
-    - Response : {post_id와 일치하는 post}
-- 게시글 수정 (PUT) - Request : {post_id, 수정된 title, 수정된 content} - Response : { x }
-- 게시글 삭제 (DELETE) - Request : {post_id} - Response : { x }
+   - 게시글 생성 (POST) - Request : {title, content} - Response : { x }
+   - 게시글 열람 (GET)
+     - 게시글 목록
+       - Pagenation 사용 ( 1페이지에 10개 )
+       - Request : {index(요청하는 페이지 인덱스), perPage(인덱스 당 최대 게시글 개수), keyword(검색어)}
+       - Response : {post_id, title, created_at, likes}의 array, 댓글 array
+     - 게시글 내용
+       - Request : {post_id}
+       - Response : {post_id와 일치하는 post}
+   - 게시글 수정 (PUT) - Request : {post_id, 수정된 title, 수정된 content} - Response : { x }
+   - 게시글 삭제 (DELETE) - Request : {post_id} - Response : { x }
 
 2. 댓글 API
 
-- 댓글 생성 (POST) - Request : {post_id, content} - Response : { x }
-- 댓글 열람 (GET) - Request : {post_id} - Response : {post_id와 일치하는 comment(id, content, author, created_at, likes)의 array}
-- 댓글 수정 (PUT) - Request : {comment_id, 수정된 content} - Response : { x }
-- 댓글 삭제 (DELETE) - Request : {comment_id} - Response : { x }
+   - 댓글 생성 (POST) - Request : {post_id, content} - Response : { x }
+   - 댓글 열람 (GET) - Request : {post_id} - Response : {post_id와 일치하는 comment(id, content, author, created_at, likes)의 array}
+   - 댓글 수정 (PUT) - Request : {comment_id, 수정된 content} - Response : { x }
+   - 댓글 삭제 (DELETE) - Request : {comment_id} - Response : { x }
 
 3. 회원 API
 
