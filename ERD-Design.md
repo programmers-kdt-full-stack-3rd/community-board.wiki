@@ -1,8 +1,10 @@
 https://dbdiagram.io/d/66839ed19939893daeca688e
 
-![schema](https://github.com/programmers-kdt-full-stack-3rd/community-board/assets/24228737/eb8c2ac3-f31e-4107-9732-693013004f20)
+![ERD](https://github.com/programmers-kdt-full-stack-3rd/community-board/assets/24228737/79f43b06-ead7-48b8-bafb-a95da650d728)
 
 ```
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
 TABLE users {
     id integer [primary key]
     email VARCHAR UNIQUE
@@ -43,10 +45,18 @@ Table comment_likes {
   created_at timestamp
 }
 
+Table refresh_token {
+  id integer [primary key]
+  user_id integer
+  token text
+  expired_at TIMESTAMP
+}
+
 Ref : posts.author_id > users.id
 Ref : post_likes.post_id > posts.id
 Ref : post_likes.user_id > users.id
 Ref : comments.author_id > users.id
 Ref : comment_likes.comment_id > comments.id
 Ref : comment_likes.user_id > users.id
+Ref : refresh_token.user_id > users.id
 ```
