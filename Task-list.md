@@ -2,7 +2,7 @@
 
 ## 1. 회원 기능
 
-### 회원 가입
+### 회원 가입 [#10](https://github.com/programmers-kdt-full-stack-3rd/community-board/issues/10)
 
 - POST : /api/user/join
 - Request body 유효성 검사 -> 에러 띄우기
@@ -11,7 +11,7 @@
 - 성공 response 반환
 - Login 페이지로 리다이렉트 (백엔드에서 구현해도 되고, 프론트에서 구현해도 됨)
 
-### 로그인
+### 로그인 [#11](https://github.com/programmers-kdt-full-stack-3rd/community-board/issues/11)
 
 - POST : /api/user/login
 - Request body 유효성 검사 -> 에러 띄우기
