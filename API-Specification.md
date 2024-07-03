@@ -1,7 +1,5 @@
 # API Spec
 
-해야할 일
-
 1. 게시판 API
 
    - 게시글 생성 (POST) - Request : {title, content} - Response : { x }
@@ -25,17 +23,17 @@
 
 3. 회원 API
 
-- POST : /api/user/join
-  - 설명 : 회원가입
-  - Request : {email, password}
-  - Response : { x }
-- POST : /api/user/login
-  - 설명 : 로그인
-  - Request : {email, password}
-  - Response : { x }
-- 로그아웃 (POST)
-  - Request : { x }
-  - Response : { x }
+   - POST : /api/user/join
+     - 설명 : 회원가입
+     - Request : {email, password}
+     - Response : { x }
+   - POST : /api/user/login
+     - 설명 : 로그인
+     - Request : {email, password}
+     - Response : { x }
+   - 로그아웃 (POST)
+     - Request : { x }
+     - Response : { x }
 
 # 상세 Spec
 
