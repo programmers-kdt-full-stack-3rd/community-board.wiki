@@ -7,7 +7,7 @@
      - 게시글 목록
        - Pagenation 사용 ( 1페이지에 10개 )
        - Request : {index(요청하는 페이지 인덱스), perPage(인덱스 당 최대 게시글 개수), keyword(검색어)}
-       - Response : {post_id, title, created_at, likes}의 array, 댓글 array
+       - Response : {post_id, title, author_name, created_at, likes}의 array, 댓글 array
      - 게시글 내용
        - Request : {post_id}
        - Response : {post_id와 일치하는 post}
