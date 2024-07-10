@@ -31,7 +31,8 @@
      - 설명 : 로그인
      - Request : {email, password}
      - Response : { x }
-   - 로그아웃 (POST)
+   - POST : /api/user/logout
+     - 설명: 로그아웃
      - Request : { x }
      - Response : { x }
 
