@@ -26,15 +26,23 @@
    - POST : /api/user/join
      - 설명 : 회원가입
      - Request : {email, password, nickname}
-     - Response : { x }
+     - Response : { message }
    - POST : /api/user/login
      - 설명 : 로그인
      - Request : {email, password}
-     - Response : { x }
-   - POST : /api/user/logout
+     - Response : { message }
+   - POST : /api/user/logout (로그인 필요)
      - 설명: 로그아웃
      - Request : { x }
-     - Response : { x }
+     - Response : { message }
+   - PUT : /api/user (로그인 필요)
+     - 설명 : 회원정보 수정
+     - Request : {email, password, nickname}
+     - Response : { message }
+   - DELETE : /api/user (로그인 필요)
+     - 설명 : 회원탈퇴
+     - Request : { password }
+     - Response : { message }
 
 # 상세 Spec
 
