@@ -51,7 +51,7 @@
 - DELETE : /api/user
 - Request body 유효성 검사 -> 에러 띄우기
 - 비밀번호 확인 절차 거치기 -> 에러 띄우기
-- DB 삭제하기
+- 회원 정보 DB의 isDelete 수정
 - 성공 response 반환
 
 -> 로그인을 해야 사용할 수 있는 거??
