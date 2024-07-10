@@ -32,6 +32,12 @@
 - 토큰 검증 미들웨어
 - 토큰 재발급 미들웨어
 
+### 로그 아웃
+
+- POST : /api/user/logout
+- 쿠키에서 access token 삭제, refresh token 삭제
+- db에서 refresh token 삭제
+
 ### 회원 정보 수정 (닉네임, 비밀번호)
 
 - PUT : /api/user
@@ -135,6 +141,5 @@
 - Comments DB의 isDelete 수정
 - 성공 response 반환
 - 해당 게시글 페이지 업데이트 (클라이언트에서 해도 됨)
-
 
 > 회원, 게시글, 댓글은 테이블에 isDelete boolean 추가 -> 실제 삭제가 아니게 하기
