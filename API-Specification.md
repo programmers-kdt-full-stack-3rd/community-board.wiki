@@ -25,11 +25,11 @@
 
    - POST : /api/user/join
      - 설명 : 회원가입
-     - Request : {email, password, nickname}
+     - Request : { email, password, nickname }
      - Response : { message }
    - POST : /api/user/login
      - 설명 : 로그인
-     - Request : {email, password}
+     - Request : { email, password }
      - Response : { message }
    - POST : /api/user/logout (로그인 필요)
      - 설명: 로그아웃
@@ -37,11 +37,11 @@
      - Response : { message }
    - POST : /api/user/check-password (로그인 필요)
      - 설명 : 비밀번호 확인
-     - Request : {password}
+     - Request : { password }
      - Response : { message }
    - PUT : /api/user (로그인 필요, 비밀번호 확인 필요)
      - 설명 : 회원정보 수정
-     - Request : {password, nickname}
+     - Request : { password, nickname }
      - Response : { message }
    - DELETE : /api/user (로그인 필요, 비밀번호 확인 필요)
      - 설명 : 회원 탈퇴
