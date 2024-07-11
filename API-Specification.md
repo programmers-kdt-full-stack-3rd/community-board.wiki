@@ -35,13 +35,17 @@
      - 설명: 로그아웃
      - Request : { x }
      - Response : { message }
-   - PUT : /api/user (로그인 필요)
-     - 설명 : 회원정보 수정
-     - Request : {email, password, nickname}
+   - POST : /api/user/check-password (로그인 필요)
+     - 설명 : 비밀번호 확인
+     - Request : {password}
      - Response : { message }
-   - DELETE : /api/user (로그인 필요)
-     - 설명 : 회원탈퇴
-     - Request : { password }
+   - PUT : /api/user (로그인 필요, 비밀번호 확인 필요)
+     - 설명 : 회원정보 수정
+     - Request : {password, nickname}
+     - Response : { message }
+   - DELETE : /api/user (로그인 필요, 비밀번호 확인 필요)
+     - 설명 : 회원 탈퇴
+     - Request : { x }
      - Response : { message }
 
 # 상세 Spec
