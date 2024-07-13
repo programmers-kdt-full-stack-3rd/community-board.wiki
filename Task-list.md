@@ -110,7 +110,7 @@
 
 #### 댓글 목록 불러오기
 
-- GET : /api/comment/{post_id}
+- GET : /api/comment?post_id={}
 - Comments array 반환
   - Comments (id, content, created_at, updated_at, id -> likes, author_id -> nickname)
 - 단, isDelete == true는 안보이게 하기
@@ -136,8 +136,7 @@
 
 #### 댓글 삭제
 
-- DELETE : /api/comment
-- Request body 유효성 검사 -> 에러 띄우기
+- DELETE : /api/comment/{comment_id}
 - Comments DB의 isDelete 수정
 - 성공 response 반환
 - 해당 게시글 페이지 업데이트 (클라이언트에서 해도 됨)
