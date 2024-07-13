@@ -16,10 +16,51 @@
 
 2. 댓글 API
 
-   - 댓글 생성 (POST) - Request : {post_id, content} - Response : { x }
-   - 댓글 열람 (GET) - Request : {post_id} - Response : {post_id와 일치하는 comment(id, content, author, created_at, likes)의 array}
-   - 댓글 수정 (PUT) - Request : {comment_id, 수정된 content} - Response : { x }
-   - 댓글 삭제 (DELETE) - Request : {comment_id} - Response : { x }
+   - 댓글 생성: `POST /api/comment`
+     - 설명: 로그인한 회원의 댓글을 게시글 ID가 `post_id`인 게시글에 `content`라는 내용으로 생성
+     - 로그인 필요
+     - Request body:
+       ```typescript
+       {
+         post_id: number,
+         content: string
+       }
+       ```
+     - Response body: 없음
+   - 댓글 열람: `GET /api/comment?post_id={}`
+     - 설명: 게시글 ID가 `post_id`인 게시글에 달린 댓글 목록 조회
+     - Request body: 없음
+     - Response body:
+       ```typescript
+       {
+         comments: {
+           id: number,
+           content: string,
+           author_id: number,
+           author_nickname: string,
+           created_at: string, // ISO 8601 날짜/시각 형태
+           updated_at?: string | null, // ISO 8601 날짜/시각 형태
+           likes: number,
+           user_liked: boolean
+         }[]
+       }
+       ```
+   - 댓글 수정: `PATCH /api/comment`
+     - 설명: 댓글 ID가 `comment_id`인, 회원 본인의 댓글 내용 수정
+     - 로그인 필요
+     - Request body:
+       ```typescript
+       {
+         comment_id: number,
+         content: string
+       }
+       ```
+     - Response body: 없음
+   - 댓글 삭제: `DELETE /api/comment/{comment_id}`
+     - 설명: 댓글 ID가 `comment_id`인, 회원 본인의 댓글 삭제
+     - 로그인 필요
+     - Request body: 없음
+     - Response body: 없음
 
 3. 회원 API
 
