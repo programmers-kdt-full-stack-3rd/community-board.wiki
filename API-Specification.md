@@ -33,16 +33,21 @@
 - Request body:
   ```typescript
   {
-    post_id: number,
-    content: string
+    post_id: number, // 양의 정수
+    content: string,
   }
   ```
 - Response body: 없음
 
-### 댓글 열람: `GET /api/comment?post_id={}`
+### 댓글 열람: `GET /api/comment?post_id={}&index={}&perPage={}`
 
 - 설명: 게시글 ID가 `post_id`인 게시글에 달린 댓글 목록 조회
-- Request body: 없음
+- Request
+  - body: 없음
+  - query
+    - `post_id`: 게시글 ID. 양의 정수.
+    - `index`: 1부터 시작하는 페이지 번호. 양의 정수. (기본값: 마지막 페이지)
+    - `perPage`: 페이지당 댓글 개수. 양의 정수. (기본값: 50)
 - Response body:
   ```typescript
   {
@@ -54,7 +59,7 @@
       created_at: string, // ISO 8601 날짜/시각 형태
       updated_at?: string | null, // ISO 8601 날짜/시각 형태
       likes: number,
-      user_liked: boolean
+      user_liked: boolean,
     }[]
   }
   ```
@@ -66,8 +71,8 @@
 - Request body:
   ```typescript
   {
-    comment_id: number,
-    content: string
+    comment_id: number, // 양의 정수
+    content: string,
   }
   ```
 - Response body: 없음
