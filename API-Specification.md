@@ -1,7 +1,5 @@
 ## 게시글 API
 
-&nbsp;
-
 ### 게시글 목록 조회: `GET /api/post?index={}&perPage={}&keyword={}&sortBy={}`
 
 조건에 따라 게시글 목록을 조회합니다.
@@ -140,8 +138,6 @@
 
 ## 댓글 API
 
-&nbsp;
-
 ### 댓글 목록 조회: `GET /api/comment?post_id={}&index={}&perPage={}`
 
 게시글 ID가 `post_id`인 게시글에 달린 댓글 목록을 조회합니다.
@@ -227,8 +223,6 @@
 &nbsp;
 
 ## 회원 API
-
-&nbsp;
 
 ### 회원 가입: `POST /api/user/join`
 
@@ -372,8 +366,6 @@
 &nbsp;
 
 ## 좋아요 API
-
-&nbsp;
 
 ### 게시글 좋아요 등록: `POST /api/like/post/{post_id}`
 
