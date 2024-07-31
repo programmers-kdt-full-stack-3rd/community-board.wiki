@@ -1,14 +1,30 @@
-# 커뮤니티 게시판
-
+## 커뮤니티 게시판
 사용자들이 자유롭게 글, 댓글을 작성하며, 서로 소통 할 수 있는 애플리케이션 입니다.
+</br>
+
+<img width="500" alt="스크린샷 2024-07-31 오후 11 36 56" src="https://github.com/user-attachments/assets/0b90cad4-96eb-4262-8332-7e18a5cc0d67">
+
 
 ## 주요 기능
 
 ### 1. 회원 가입 및 로그인
    - 회원 가입: 사용자가 새로운 계정을 생성 합니다.
+   
+<img width="500" alt="스크린샷 2024-07-31 오후 11 41 40" src="https://github.com/user-attachments/assets/07ead836-57d8-42f3-b76f-86e0354eeccc">
+
    - 로그인 : 사용자가 계정에 로그인 합니다.
+
+<img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/adbb97ce-57e6-4b00-aeef-986c6b674e0d">
+
    - 정보 수정 : 사용자 계정의 정보를 수정 합니다.
+
+![2024-08-0112 14 40-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/c7b83328-7c62-4335-8216-ea05a3e7343c)
+
    - 회원 탈퇴 : 사용자 계정을 삭제 합니다.
+
+![2024-08-011 06 55-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/648464e9-be23-4803-b11e-0aa63dadbc0e)
+
+
 ### 2. 게시글
    - 게시글 작성 : 사용자가 게시글을 작성 합니다.
    - 게시글 조회 : 사용자가 게시글을 조회 합니다.
