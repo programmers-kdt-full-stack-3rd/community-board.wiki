@@ -4,6 +4,7 @@
 - **[ERD 설계](ERD-Design)**
 - **[MVP 설계](MVP-Design)**
 - **[상세 개발 Task](Task-list)**
+- **[Project Setting](Setting)**
 
 ## [API Spec 문서](API-Specification)
 
