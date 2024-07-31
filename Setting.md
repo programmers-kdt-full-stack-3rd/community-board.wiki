@@ -1,0 +1,83 @@
+### 1. Project clone
+
+프로젝트를 로컬에 다운로드 합니다.
+
+```sh
+ git clone https://github.com/programmers-kdt-full-stack-3rd/community-board.git
+```
+
+### 2. package 설치
+
+프로젝트에서 사용한 패키지를 폴더 별로 설치합니다. (최초 디렉토리는 community-board)
+
+
+```sh
+ # client 패키지 설치
+ cd client
+ (sudo) npm i
+
+ # server 패키지 설치
+ cd ../server
+ (sudo) npm i
+
+ # 공용 로컬 패키지 설치
+ cd ..
+ (sudo) npm i
+```
+
+### 3. DB table 추가
+
+프로젝트에서 사용하는 database, table을 추가합니다.
+
+```
+ # community-board/server/db/sql 디렉토리에서 마리아 DB 로그인
+ mariadb -u root -p #로그인 예시
+
+ # 프로젝트 데이터베이스 생성
+ CREATE DATABASE community_board;
+ # 데이터베이스 생성 성공 시 데이터베이스 선택
+ use community_board
+
+ # sql파일 실행 -> table 추가 (참조 무결성 때문에 반드시 순서대로 실행!)
+ SOURCE users.sql;
+ SOURCE posts.sql;
+ SOURCE comments.sql;
+ SOURCE refresh_tokens.sql;
+
+ # 실제로 테이블 설치 결과 확인
+ show tables;
+```
+
+### 4. 환경 변수 설정 (.env 파일 추가하기)
+
+client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가합니다.
+
+```sh
+# client ----
+VITE_SERVER_ADDRESS # client -> server api 요청 시 사용하는 서버 주소
+
+# server ----
+PORT # server에서 사용하는 포트번호
+DB_PORT # DB의 포트번호
+DB_USER # server에서 DB 접근할 때 사용하는 USER ID
+DB_PSWORD # server에서 DB 접근할 때 사용하는 PASSWORD
+DB_NAME # DB 이름
+
+# 각 토큰 암호화, 복호화에 사용하는 시크릿 키
+ACCESS_TOKEN_KEY 
+REFRESH_TOKEN_KEY
+TEMP_TOKEN_KEY
+```
+
+### 5. 프로젝트 실행 방법
+
+client 빌드 파일을 server에서 제공하기 때문에 </br>
+server 실행 후, 해당 주소로 접속하면 client 화면을 만날 수 있음.
+
+```sh
+ # 위치 : client 디렉토리
+ npm run build # client가 빌드됨
+
+ # 위치 : server 디렉토리
+ npm run dev # server가 실행됨
+```
