@@ -18,12 +18,11 @@
 
    - 정보 수정 : 사용자 계정의 정보를 수정 합니다.
 
-![2024-08-0112 14 40-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/c7b83328-7c62-4335-8216-ea05a3e7343c)
+<img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/c7b83328-7c62-4335-8216-ea05a3e7343c">
 
    - 회원 탈퇴 : 사용자 계정을 삭제 합니다.
 
-![2024-08-011 06 55-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/648464e9-be23-4803-b11e-0aa63dadbc0e)
-
+<img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/648464e9-be23-4803-b11e-0aa63dadbc0e">
 
 ### 2. 게시글
    - 게시글 작성 : 사용자가 게시글을 작성 합니다.
