@@ -1,28 +1,42 @@
-## 커뮤니티 게시판
+# 커뮤니티 게시판
+
+## 프로젝트 소개
 사용자들이 자유롭게 글, 댓글을 작성하며, 서로 소통 할 수 있는 애플리케이션 입니다.
-</br>
 
 <img width="500" alt="스크린샷 2024-07-31 오후 11 36 56" src="https://github.com/user-attachments/assets/0b90cad4-96eb-4262-8332-7e18a5cc0d67">
 
+---
 
 ## 주요 기능
 
-### 1. 회원 가입 및 로그인
-   - 회원 가입: 사용자가 새로운 계정을 생성 합니다.
+<details>
+<summary><b>회원 기능</b></summary>
+<div markdown="1">
+
+### 1. 회원 가입: 사용자가 새로운 계정을 생성 합니다.
    
 <img width="500" alt="스크린샷 2024-07-31 오후 11 41 40" src="https://github.com/user-attachments/assets/07ead836-57d8-42f3-b76f-86e0354eeccc">
 
-   - 로그인 : 사용자가 계정에 로그인 합니다.
+### 2. 로그인 : 사용자가 계정에 로그인 합니다.
 
 <img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/adbb97ce-57e6-4b00-aeef-986c6b674e0d">
 
-   - 정보 수정 : 사용자 계정의 정보를 수정 합니다.
+### 3. 정보 수정 : 사용자 계정의 정보를 수정 합니다.
 
 <img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/c7b83328-7c62-4335-8216-ea05a3e7343c">
 
-   - 회원 탈퇴 : 사용자 계정을 삭제 합니다.
+### 4. 회원 탈퇴 : 사용자 계정을 삭제 합니다.
 
 <img width="500" alt="스크린샷 2024-07-31 오후 11 49 11" src="https://github.com/user-attachments/assets/648464e9-be23-4803-b11e-0aa63dadbc0e">
+
+</div>
+</details>
+
+---
+
+<details>
+<summary><b>게시글 기능</b></summary>
+<div markdown="1">
 
 ### 2. 게시글
    - 게시글 작성 : 사용자가 게시글을 작성 합니다.
@@ -30,15 +44,38 @@
    - 게시글 수정 : 사용자가 게시글을 수정 합니다.
    - 게시글 삭제 : 사용자가 게시글을 삭제 합니다.
    - 게시글 검색 : 사용자가 게시글을 검색 합니다.
+
+</div>
+</details>
+
+---
+
+<details>
+<summary><b>댓글 기능</b></summary>
+<div markdown="1">
    
 ### 3. 댓글
   - 댓글 작성 : 사용자가 게시글에 댓글을 작성 합니다.
   - 댓글 수정 : 사용자가 댓글을 수정 합니다.
   - 댓글 삭제 : 사용자가 댓글을 삭제 합니다.
   
+</div>
+</details>
+
+---
+
+<details>
+<summary><b>좋아요</b></summary>
+<div markdown="1">
+
 ### 4. 좋아요
-  - 게시글 좋아요, 취소 : 사용자가 게시글을 추천, 취소 합니다.
-  - 댓글 좋아요, 취소 : 사용자가 댓글을 추천, 취소 합니다.
+  - 게시글 좋아요, 취소 : 사용자가 게시글에 좋아요를 추가 or 취소 합니다.
+  - 댓글 좋아요, 취소 : 사용자가 댓글에 좋아요를 추가, 취소 합니다.
+
+</div>
+</details>
+
+---
 
 ## 기술 스택
 ### **Frontend**
