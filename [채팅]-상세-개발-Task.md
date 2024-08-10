@@ -33,8 +33,19 @@
 ## 메세지
 
 ### 수신
-### 발신
+1. server : 수신한 메시지 채팅방 모두에게 broadcating
+2. client : 해당 메시지를 전역 상태에 추가
+3. 성공 (client) : 채팅방 채팅 내역에 추가
+4. 실패 (client) : 에러 핸들링 ( 재접속 )
 
-기타
-알림
+### 발신
+1. client : 발신할 메시지 전역상태에 저장 및 spinner
+2. client : 메시지 및 roomId, userId 등 송신
+3. server : 수신한 메시지 db에 저장
+4. 성공 (client) : spinner 삭제
+5. 실패 (client) : 재발신 버튼 추가
+
+## 기타
+
+### 알림
 사용자 접속 표시
