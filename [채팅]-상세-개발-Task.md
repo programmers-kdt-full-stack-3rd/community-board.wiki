@@ -4,30 +4,31 @@
 1. client : keyword 보냄
 2. server : keyword가 포함된 채팅방 리스트를 DB에서 조회함
 3. server : 채팅방 리스트 전송 (0개여도 전송), 성공 여부
-4-1. 성공 (client) : 리스트 0 개 -> 없음 / 있으면 pagenation으로 리스트 보여주기
-4-2. 실패 (client) : 연결 안됨 표시? 재접속 시키기?
+4. 성공 (client) : 리스트 0 개 -> 없음 / 있으면 pagenation으로 리스트 보여주기
+5. 실패 (client) : 연결 안됨 표시? 재접속 시키기?
 
 @ pagenation : {index (default 0) , perPage (default 5)} -> 혹시 반응형 할거면 수정하는 기능 넣기 ㅋㅋ
 
 ### 내 채팅방 조회
 1. client : user_id or token -> 인증 거침
 2. server : user_id가 들어가 있는 채팅방 리스트를 DB에서 조회함
-3. server : 채팅방 리스트 전송 (0개여도 전송)
-4. client : 리스트 0 개 -> 없음 / 있으면 pagenation으로 리스트 보여주기
+3. server : 채팅방 리스트 전송 (0개여도 전송), 성공 여부
+4. 성공 (client) : 리스트 0 개 -> 없음 / 있으면 pagenation으로 리스트 보여주기
+5. 실패 (client) : 연결 안됨 표시? 재접속 시키기?
 
 ### 채팅방 생성
 1. client : 채팅방 생성 모달에서 채팅방 만드는데 필요한 정보와 함께 요청보냄
 2. server : 받은 data로 채팅방 생성 (DB에 추가)
 3. server : 성공 여부 전달 (socket status code)
-4-1. 성공 (client) : 해당 채팅방으로 이동
-4-2. 실패 (client) : 에러 핸들링 (실패했어요 메세지 보여주는 거)
+4. 성공 (client) : 해당 채팅방으로 이동
+5. 실패 (client) : 에러 핸들링 (실패했어요 메세지 보여주는 거)
 
 ### 채팅방 나가기
 1. client : 나간다는 요청 with 필요한 정보
 2. server : data를 통해 participants table에서 is_deleted true로 변경
 3. server : 성공 여부 전달
-4-1. 성공 (client) : 채팅방 aside로 이동
-4-2. 실패 (client) : 에러 핸들링 (실패했어요 메세지 보여주는 거)
+4. 성공 (client) : 채팅방 aside로 이동
+5. 실패 (client) : 에러 핸들링 (실패했어요 메세지 보여주는 거)
 
 ## 메세지
 
