@@ -1,5 +1,19 @@
 ## 채팅방
 
+### 0. 로그인 시 소켓 연결
+1. client : 로그인 시 소켓 연결
+2. server : 로그인 인증 및 인가 미들웨어( 의논 필요: 필요한가 ? )
+3. server : socket.id 매핑 ( db or mem )
+   - sessions : sessionId => socket.id
+   - usrRooms : sessionId => roomId[]
+4. server : 참가한 채팅방에 join ( 새로 들어갈 시 시스템 메시지 room 모두에게 broadcasting )
+   - 소켓 root namespace에 접속 인원 확인: io.engine.clientsCount
+   - 채팅방(room)별 접속 인원 확인: io.sockets.adapter.rooms.get(room).size
+   ( io.sockets.adapter.rooms.get(room) : room에 연결된 클라이언트 소켓에 대한 Set )
+5. server : 세션 id(users.id) 및 전달
+6. 성공 (client) : 로그인한 페이지로 이동
+7. 실패 (client) : socket.on 콜백 함수에서 에러 핸들링 ( 로그인 페이지로 이동 )
+
 ### 1. 채팅방 생성
 1. client : 채팅방 생성 모달에서 채팅방 만드는데 필요한 정보와 함께 요청보냄
 2. server : 받은 data로 채팅방 생성 (DB에 추가)
@@ -16,7 +30,7 @@
 
 @ pagenation : {index (default 0) , perPage (default 5)} -> 혹시 반응형 할거면 수정하는 기능 넣기 ㅋㅋ
 
-### 3. 내 채팅방 조회
+### 3. 내 채팅방 조회 ( 0번과 duplicate )
 1. client : user_id or token -> 인증 거침
 2. server : user_id가 들어가 있는 채팅방 리스트를 DB에서 조회함
 3. server : 채팅방 리스트 전송 (0개여도 전송), 성공 여부
@@ -37,6 +51,10 @@
 4. 성공 (client) : 채팅방 aside로 이동
 5. 실패 (client) : 에러 핸들링 (실패했어요 메세지 보여주는 거)
 
+### 6. 에러 핸들링 ( 해봐야할 것 )
+1. connect_error: 미들웨어 통과 실패, 네트워킹 접속(dns), throw new Error, ...
+2. connect_timeout : 송수신 시간초과
+
 ## 메세지
 
 ### 수신
@@ -54,11 +72,8 @@
 
 ## 기타
 
-### 사용자 접속 표시
-1. client : 채팅방 aside 열 시, 채팅방 접속 인원
-
 ### 알림
-=> 로그인 했을 경우 / 로그아웃일 경우 로직 분리가 필요해 보임.
+=> 로그인 했을 경우 / 로그아웃일 경우 로직 분리가 필요해 보임. => erd 수정 필요
 1. client : 마지막으로 읽은 메시지와 채팅방의 마지막 메시지가 다를 경우 header의 채팅 이미지에 알림 표시
 2. client : 마지막으로 읽은 메시지와 채팅방의 마지막 메시지가 다를 경우 채팅방에 알림 표시
 
