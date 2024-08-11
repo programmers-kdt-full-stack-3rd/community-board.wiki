@@ -1,7 +1,7 @@
 ## 채팅방
 
 ### 0. 로그인 시 소켓 연결
-1. client : 로그인 시 소켓 연결
+1. client : 로그인 시 소켓 연결 (access token 보냄)
 2. server : 로그인 인증 및 인가 미들웨어( 의논 필요: 필요한가 ? )
    - socket.handshake.headers.cookie ( 쿠키 데이터 )
    - io.use : 미들웨어 인증 및 인가 확인
