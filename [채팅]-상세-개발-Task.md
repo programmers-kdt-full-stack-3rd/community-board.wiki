@@ -55,7 +55,6 @@
 
 ### 6. 에러 핸들링 ( 해봐야할 것 )
 1. connect_error: 미들웨어 통과 실패, 네트워킹 접속(dns), throw new Error, ...
-2. connect_timeout : 송수신 시간초과
 
 ## 메세지
 
