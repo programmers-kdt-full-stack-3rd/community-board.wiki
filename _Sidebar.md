@@ -5,7 +5,7 @@
 -   **[MVP 설계](MVP-Design)**
 -   **[Project Setting](Setting)**
 
-## (구) 커뮤니티 게시판 프로젝트
+## (구) 커뮤니티 게시판
 
 -   [상세 개발 Task](Task-list)
 
