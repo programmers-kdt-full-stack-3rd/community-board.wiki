@@ -37,6 +37,8 @@
 
 https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-in-node-js-and-express-js-bc870ec32bdb
 
+---
+
 ## 2. 사용자 관리 기능 구현
 
 ### 1. 사용자 목록 조회
@@ -58,6 +60,8 @@ https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-i
 -   `GET /api/admin/log/:user_id?index={}&perPage={}`
 -   활동 로그 DB 데이터 가져오기
 -   pagination기능 추가
+
+---
 
 ## 3. 게시글 관리
 
@@ -84,14 +88,18 @@ https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-i
 -   게시글 비공개 API: `PATCH /api/admin/post/:post_id/private`
     -   DB에서 isPrivate = 1으로 바꾸는 기능 추가
 
-## 통계 데이터 수집 기능 구현
+---
+
+## 4. 통계 데이터 수집 기능 구현
 
 ### 1. 사용자 활동 로그 수집
 
 -   활동 로그 DB 생성
 -   게시글, 댓글 생성시 로그 DB에 저장
 
-## 통계 데이터 제공 기능 구현
+---
+
+## 5. 통계 데이터 제공 기능 구현
 
 ### 1. 전체 통계 데이터 API 구현
 
@@ -103,3 +111,54 @@ https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-i
 
 -   `GET /api/admin/stat/:user_id`
 -   해당 유저가 쓴 게시물 수, 댓글수, 조회수 출력
+
+---
+
+## 6. 소셜 로그인 (OAuth 2.0)
+
+### 1. DB 테이블 생성 및 스키마 수정
+
+- `oauth_providers` 테이블 생성 (OAuth 서비스 제공자 목록)
+  - id: integer (PK)
+  - name: varchar(30)
+- `oauth_connections` 테이블 생성 (OAuth와 유저 연결)
+  - id: integer (PK)
+  - user_id: integer => `users.id`
+  - oauth_provider_id: integer => `oauth_providers.id`
+  - oauth_account_id: integer
+- `users` 테이블 수정
+  - email, password, salt: NOT NULL 제약 조건 제거
+    - OAuth로 가입하는 시점에는 이 필드를 세팅할 수 없다.
+
+### 2. 소셜 로그인 구현
+
+#### 1. OAuth 회원가입·로그인
+
+- 서비스별 OAuth 로그인 요청 URL 조회 API 구현
+- Redirect URI로 GET 요청 시 핸들링 구현
+  1. 인가 코드로 액세스 토큰 요청
+  2. 1에서 전달받은 액세스 토큰 검증 요청
+  3. 유저 리소스 요청 (1에서 전달받은 액세스 토큰 사용)
+  4. 3에서 전달받은 회원번호를 통해 회원가입 여부를 확인하여 로그인 또는 회원가입 처리
+     - 닉네임 임의 부여 또는 직접 설정
+
+#### 2. OAuth 회원탈퇴
+
+- OAuth 재로그인 요청 API 구현
+- 이메일 정보가 없고 OAuth 연동이 하나만 남은 회원의 탈퇴 API 구현
+  1. OAuth 재로그인 요청
+  2. 1에서 전달받은 액세스 토큰 검증 요청
+  3. OAuth 연결 끊기 (1에서 전달받은 액세스 토큰 사용)
+  4. 회원탈퇴 처리
+
+#### 3. 이메일 회원의 OAuth 연동 추가·해제 구현
+
+- 이메일 회원의 OAuth 연동 추가 구현
+  - 회원가입·로그인 구현 내용 재사용
+- 이메일 회원의 OAuth 연동 해제 구현
+  - 회원탈퇴 구현 내용 일부 재사용
+
+#### 4. OAuth 가입 회원의 정보 수정 구현
+
+- 최초 1회 이메일 부여 구현 (회원 정보 수정 가능하도록)
+  - OAuth 재로그인 요청 API 활용
