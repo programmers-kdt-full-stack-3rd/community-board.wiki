@@ -162,3 +162,15 @@ https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-i
 
 - 최초 1회 이메일 부여 구현 (회원 정보 수정 가능하도록)
   - OAuth 재로그인 요청 API 활용
+
+---
+
+## 7. 인가 시스템 및 권한별 API 접근 제한
+
+### 1. Permisson check 미들웨어 작성
+
+- Express의 Request 객체에 주입한 userId 필드를 사용하여, DB에서 유저의 권한 보유 여부 확인 (users, roles_permission 테이블 조회)
+
+### 2. 권한별 API 접근 제한 구현
+
+- 어떤 권한을 요구하는 API에 Permission check 미들웨어 연결
