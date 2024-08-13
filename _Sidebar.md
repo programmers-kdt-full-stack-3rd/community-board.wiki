@@ -56,7 +56,7 @@
 
 ## 채팅 기능
 
--   [상세 개발 Tast]([채팅]-상세-개발-Task)
+-   [상세 개발 Task]([채팅]-상세-개발-Task)
 -   [API Socket Spec 문서](API-Socket-Spec)
 
 ## 커뮤니티 게시판 심화
