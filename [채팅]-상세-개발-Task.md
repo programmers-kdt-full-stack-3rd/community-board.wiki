@@ -123,11 +123,20 @@
 
 ### 사용자 접속 표시 → 보류
 
-1. client : 채팅방 aside 열 시, 채팅방 접속 인원
+1. client : 채팅방 aside 열 시, 채팅방 접속. 인원
 
 ### 알림 → 보류
 
-=> 로그인 했을 경우 / 로그아웃일 경우 로직 분리가 필요해 보임. => erd 수정 필요
+1. 사용자가 로그인 상태
+    1. server : 누군가 메세지를 보냄
+    2. server : 해당 채팅방에 broadcast (여기까진 메세지 송/수신 기존 로직과 동일)
+    3. server : roomId -> participants DB에 접근 -> 방에 속한 사람들 list 가져옴
+    4. server : 아래 코드 예시처럼 방에 속한 사람들에게 emit 함
+    ```ts
+    participants.forEach((participant)=>{
+        socket.to(participant.userId).emit();
+    });
+    ```
+    5. client : 위 emit을 on 하면 채팅 버튼 우측 상단에 빨간 점을 렌더링 해서 간접적으로 알림
 
-1. client : 마지막으로 읽은 메시지와 채팅방의 마지막 메시지가 다를 경우 header의 채팅 이미지에 알림 표시
-2. client : 마지막으로 읽은 메시지와 채팅방의 마지막 메시지가 다를 경우 채팅방에 알림 표시
+=> 로그인 했을 경우 / 로그아웃일 경우 로직 분리가 필요해 보임. => erd 수정 필요
