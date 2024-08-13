@@ -8,20 +8,12 @@
 
 ### 2. package 설치
 
-프로젝트에서 사용한 패키지를 폴더 별로 설치합니다. (최초 디렉토리는 community-board)
+프로젝트에서 사용한 패키지를 설치합니다. (최초 디렉토리는 community-board)
 
 
 ```sh
- # client 패키지 설치
- cd client
- (sudo) npm i
-
- # server 패키지 설치
- cd ../server
- (sudo) npm i
-
- # 공용 로컬 패키지 설치
- cd ..
+ # client, server, shared가 workspaces로 묶여있음
+ # 따라서 root 폴더에서만 npm i 하면 모든 프로젝트의 의존성이 root의 node_modules에 설치됨!
  (sudo) npm i
 ```
 
