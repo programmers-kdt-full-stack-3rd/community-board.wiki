@@ -81,7 +81,7 @@ https://medium.com/@jayantchoudhary271/building-role-based-access-control-rbac-i
 -   게시물 복구 : `PATCH /api/admin/post/:post_id/restore`
     -   DB에서 isDelete = 0으로 바꾸는 기능 추가
 
-### 4. 게시물 상태 변경 (공개/비공개)
+### 3. 게시물 상태 변경 (공개/비공개)
 
 -   posts DBschema 변경 (isPrivate Column추가)
 -   posts 게시판 불러오는 부분 수정
