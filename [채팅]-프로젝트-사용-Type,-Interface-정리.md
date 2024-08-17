@@ -29,7 +29,7 @@ IRoomHeader {
 ```ts
 ILiveRoomInfo {
         lastMessage : IMessage or string // 채팅방의 마지막 메세지
-	curNum : cex
+	curNum : number // 현재 접속한 사용자 수
 	newMessages : number // 새로운 채팅 수
 }
 ```
