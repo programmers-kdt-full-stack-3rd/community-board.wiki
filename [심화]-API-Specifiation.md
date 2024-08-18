@@ -17,7 +17,6 @@
         	total:number// 총 유저수
         	userInfo:{
         	  id: number,
-        	  email: string,
         	  nickname: string,
         	  createdAt: Date,
         	  isDelete: boolean
@@ -29,13 +28,12 @@
         }
         ```
         
-    
     - Status code: 400
     - body
     
     ```json
     {
-    	"message": "유저가 존재하지 않습니다"
+    	messdage: "유저가 존재하지 않습니다"
     }
     ```
     
@@ -51,7 +49,7 @@
         
         ```json
         {
-          "message": "회원 탈퇴 성공",
+          message: "회원 탈퇴 성공",
         }
         ```
         
@@ -67,7 +65,7 @@
         
         ```json
         {
-          "message": "회원 복구 성공",
+          message: "회원 복구 성공",
         }
         ```
         
@@ -87,7 +85,7 @@
         ```tsx
         {
         	total:number,
-        	{
+        	logs:{
         	  title:string,
         	  category: string,
         	  createdAt: Date
@@ -135,7 +133,7 @@
         
         ```json
         {
-          "message": "게시글 삭제 success",
+          message: "게시글 삭제 success",
         }
         ```
         
@@ -151,7 +149,7 @@
         
         ```json
         {
-          "message": "게시글 복구 success",
+          message: "게시글 복구 success",
         }
         ```
         
@@ -167,7 +165,7 @@
         
         ```json
         {
-          "message": "게시글 공개 success",
+          message: "게시글 공개 success",
         }
         ```
         
@@ -183,7 +181,7 @@
         
         ```json
         {
-          "message": "게시글 비공개 success",
+          message: "게시글 비공개 success",
         }
         ```
         
