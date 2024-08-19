@@ -1,5 +1,7 @@
 ## 사용자 관리 API
 
+&nbsp;
+
 ### 사용자 목록 조회: `GET /api/admin/user?index={}&perPage={}&nickname={}&email={}`
 
 - **Request**
@@ -11,34 +13,31 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```tsx
         {
-        	total:number// 총 유저수
-        	userInfo:{
-        	  id: number,
-        	  email: string,
-        	  nickname: string,
-        	  createdAt: Date,
-        	  isDelete: boolean
-        	  "statistics": {
-        	    "comments": number
-        	    "posts": number
-        	  }
-        	}[]
+          total:number// 총 유저수
+          userInfo:{
+            id: number,
+            email: string,
+            nickname: string,
+            createdAt: Date,
+            isDelete: boolean
+            "statistics": {
+              "comments": number
+              "posts": number
+            }
+          }[]
         }
         ```
-        
-    
     - Status code: 400
-    - body
-    
-    ```json
-    {
-    	"message": "유저가 존재하지 않습니다"
-    }
-    ```
-    
+    - Body
+        ```json
+        {
+          "message": "유저가 존재하지 않습니다"
+        }
+        ```
+
+&nbsp;
 
 ### 사용자 계정 삭제: `DELETE /api/admin/user/:user_id`
 
@@ -48,13 +47,13 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "회원 탈퇴 성공",
         }
         ```
-        
+
+&nbsp;
 
 ### 사용자 계정 복구: `PATCH /api/admin/user/:user_id/restore`
 
@@ -64,13 +63,13 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "회원 복구 성공",
         }
         ```
-        
+
+&nbsp;
 
 ### 사용자 활동 로그 조회: `GET /api/admin/log/:user_id?index={}&perPage={}`
 
@@ -83,20 +82,26 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```tsx
         {
-        	total:number,
-        	logs:{
-        	  title:string,
-        	  category: string,
-        	  createdAt: Date
-        	}[]
+          total:number,
+          logs:{
+            title:string,
+            category: string,
+            createdAt: Date
+          }[]
         }
         ```
-        
+
+&nbsp;
+
+---
+
+&nbsp;
 
 ## 게시글 관리 API
+
+&nbsp;
 
 ### 게시글 목록 조회: `GET /api/admin/post?index={}&perPage={}&keyword={}`
 
@@ -108,21 +113,21 @@
 - **Response**
     - Status code: 200
     - Body
-    
-    ```tsx
-    {
-      total: number // 총 게시글 수
-      postHeaders: {
-        id : number,
-        title : string,
-        author : string,
-        createdAt : Date,
-        isDelete: boolean,
-        isPrivate: boolean
-       }[]
-    }
-    ```
-    
+        ```tsx
+        {
+          total: number // 총 게시글 수
+          postHeaders: {
+            id : number,
+            title : string,
+            author : string,
+            createdAt : Date,
+            isDelete: boolean,
+            isPrivate: boolean
+          }[]
+        }
+        ```
+
+&nbsp;
 
 ### 게시글 삭제: `DELETE /api/admin/post/:post_id`
 
@@ -132,13 +137,13 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "게시글 삭제 success",
         }
         ```
-        
+
+&nbsp;
 
 ### 게시글 복구: **`PATCH /api/admin/post/:post_id/restore`**
 
@@ -148,13 +153,13 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "게시글 복구 success",
         }
         ```
-        
+
+&nbsp;
 
 ### 게시글 공개: `PATCH /api/admin/post/:post_id/public`
 
@@ -164,13 +169,13 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "게시글 공개 success",
         }
         ```
-        
+
+&nbsp;
 
 ### 게시글 비공개: `PATCH /api/admin/post/:post_id/private`
 
@@ -180,15 +185,21 @@
 - **Response**
     - Status code: 200
     - Body
-        
         ```json
         {
           "message": "게시글 비공개 success",
         }
         ```
-        
+
+&nbsp;
+
+---
+
+&nbsp;
 
 ## 통계 API
+
+&nbsp;
 
 ### 전체 통계 조회: `GET /api/admin/stat?startDate={}&endDate={}&interval={}`
 
@@ -206,24 +217,26 @@
             - `yearly` : 1년 동안의 통계(ex.2024, 2025)
 - **Response**
     - Status code: 200
+    - Body
+        ```tsx
+        {
+          totalStat: {
+            posts: number,
+            comments:number,
+            views: number,
+            users:number
+          },
+          intervalStats: {
+              date: Date,
+              posts: number,
+              comments: number,
+              views: number,
+              users: number
+            }[],
+        }
+        ```
 
-```tsx
-{
-  totalStat: {
-	  posts: number,
-	  comments:number,
-	  views: number,
-	  users:number
-  },
-  intervalStats: {
-      date: Date,
-      posts: number,
-      comments: number,
-      views: number,
-      users: number
-    }[],
-}
-```
+&nbsp;
 
 ### 유저별 통계 조회 `GET /api/admin/stat/:user_id`
 
@@ -232,13 +245,58 @@
         - `user_id` : 유저 id
 - **Response**
     - Status code: 200
+    - Body
+        ```tsx
+        {
+          stats: {
+            posts: number,
+            comments:number,
+            views: number,
+          }
+        }
+        ```
 
-```tsx
-{
-	stats: {
-	  posts: number,
-	  comments:number,
-	  views: number,
-	  }
-}
-```
+&nbsp;
+
+---
+
+&nbsp;
+
+## OAuth(소셜 로그인) API
+
+&nbsp;
+
+### 소셜 로그인 URL 조회 `GET /api/oauth/login-url/:provider`
+
+- **Request**
+    - Param
+        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+          "url": string,
+        }
+        ```
+
+&nbsp;
+
+### Authorization Code로 소셜 로그인 처리 `POST /api/oauth/login/:provider`
+
+- **Request**
+    - Param
+        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+- **Response**
+    - Status code: 200
+    - Set-Cookie: accessToken, refreshToken
+    - Body
+        ```tsx
+        {
+          "message": "로그인 성공",
+          "result": {
+            "nickname": string,
+            "loginTime": string, // ISO 8601 포맷, KST 기준(+09:00) 날짜·시각
+          }
+        }
+        ```
