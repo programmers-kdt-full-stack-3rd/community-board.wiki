@@ -23,6 +23,7 @@
 
 -   [상세 개발 Task]([심화]-상세-개발-Task)
 -   [API Spec 문서]([심화]-API-Specifiation)
+-   [OAuth(소셜 로그인) 서비스별 초기 설정](OAuth(소셜-로그인)-서비스별-초기-설정)
 
 ## Rules
 
