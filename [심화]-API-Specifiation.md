@@ -266,7 +266,12 @@
 
 &nbsp;
 
-### 소셜 로그인 URL 조회 `GET /api/oauth/login-url/:provider`
+### 단순 로그인 및 회원가입
+
+- 소셜 로그인으로, 연동된 계정에 로그인을 시도합니다.
+- 연동된 계정이 없다면 랜덤 닉네임으로 회원가입 및 연동 후 로그인합니다.
+
+#### 소셜 로그인 URL 조회 `GET /api/oauth/login-url/:provider`
 
 - **Request**
     - Param
@@ -280,13 +285,16 @@
         }
         ```
 
-&nbsp;
-
-### Authorization Code로 소셜 로그인 처리 `POST /api/oauth/login/:provider`
+#### 소셜 로그인 처리 `POST /api/oauth/login`
 
 - **Request**
-    - Param
-        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+    - Body
+        ```tsx
+        {
+          "provider": "google" | "kakao" | "naver",
+          "code": string, // 로그인 후 Redirect URI로 받은 Authorization code
+        }
+        ```
 - **Response**
     - Status code: 200
     - Set-Cookie: accessToken, refreshToken
@@ -297,6 +305,152 @@
           "result": {
             "nickname": string,
             "loginTime": string, // ISO 8601 포맷, KST 기준(+09:00) 날짜·시각
-          }
+          },
+        }
+        ```
+
+&nbsp;
+
+### 소셜 로그인 재확인
+
+- 소셜 로그인으로 회원가입하여 이메일과 비밀번호가 없는 유저의 ‘비밀번호 재확인’을 대신하는 기능입니다.
+
+#### 소셜 로그인 재확인 URL 조회 `GET /api/oauth/reconfirm-url/:provider`
+
+- **Request**
+    - Param
+        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+          "url": string,
+        }
+        ```
+
+#### 소셜 로그인 재확인 처리 `POST /api/oauth/reconfirm`
+
+- **Request**
+    - Body
+        ```tsx
+        {
+          "provider": "google" | "kakao" | "naver",
+          "code": string, // 로그인 후 Redirect URI로 받은 Authorization code
+        }
+        ```
+- **Response**
+    - Status code: 200
+    - Set-Cookie: tempToken
+    - Body
+        ```tsx
+        {
+          "message": "소셜 계정 확인 성공",
+        }
+        ```
+
+&nbsp;
+
+### 소셜 로그인 연동 추가
+
+- 기존 유저에 소셜 로그인 연동을 추가합니다.
+
+#### 연동 추가를 위한 소셜 로그인 URL 조회 `GET /api/oauth/link-url/:provider`
+
+- **Request**
+    - Param
+        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+          "url": string,
+        }
+        ```
+
+#### 소셜 로그인 연동 추가 처리 `POST /api/oauth/link`
+
+- **Request**
+    - Body
+        ```tsx
+        {
+          "provider": "google" | "kakao" | "naver",
+          "code": string, // 로그인 후 Redirect URI로 받은 Authorization code
+        }
+        ```
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+          "message": "소셜 계정 연동 성공",
+        }
+        ```
+
+&nbsp;
+
+### 소셜 로그인 연동 해제 `DELETE /api/oauth/link/:provider`
+
+- 회원의 소셜 로그인 연동 하나를 해제합니다.
+- 소셜 로그인으로 가입하여 이메일·비밀번호 정보가 없는 상태에서는 마지막으로 하나 남은 소셜 로그인 연동을 해제할 수 없습니다.
+- **Request**
+    - Param
+        - `provider`: 소문자만으로 구성된 OAuth 프로바이더 이름 (`google | kakao | naver`)
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+          "message": "소셜 계정 연동 해제 성공",
+        }
+        ```
+
+&nbsp;
+
+---
+
+&nbsp;
+
+## 회원 API 확장
+
+### 유저 자신의 정보 조회 `GET /api/user`
+
+- **Request**
+    - 로그인 필요
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+            "email": string | null,
+            "nickname": string,
+            "connected_oauth": ("google" | "kakao" | "naver")[],
+        }
+        ```
+
+&nbsp;
+
+### 유저 정보 수정 (확장) `PUT /api/user`
+
+- **Request**
+    - 로그인 필요
+    - Body
+        - `email` 옵셔널 필드 추가
+            - 이메일을 이미 등록했는데 입력하면 에러
+            - 이메일을 등록하지 않았는데 누락하면 에러
+        ```typescript
+        {
+        "email"?: string | undefined,
+        "nickname": string,
+        "password": string,
+        }
+        ```
+- **Response**
+    - Status code: 200
+    - Body
+        ```tsx
+        {
+            "message": "회원정보 수정 성공",
         }
         ```
