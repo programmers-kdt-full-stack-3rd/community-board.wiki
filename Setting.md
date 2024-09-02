@@ -94,20 +94,40 @@ KAFKA_PORT_2=9093
 KAFKA_PORT_3=9094
 
 ```
+### 5. kafka 세팅
 
-### 5. 프로젝트 실행 방법
+- 카프카 세팅
+```sh
+# community_board 디렉토리에서
+docker-compose -f docker-compose.yaml up -d
+```
+
+### 6. 프로젝트 실행 방법
 
 client 빌드 파일을 server에서 제공하기 때문에 </br>
 server 실행 후, 해당 주소로 접속하면 client 화면을 만날 수 있음.
 
 ```sh
+ # 터미널을 3개 띄우기
+ 
+ # 1번째 터미널 -----------------
  # 위치 : client 디렉토리
  npm run build # client가 빌드됨
 
  # 위치 : server 디렉토리
  npm run dev # server가 실행됨
 
-# 프로젝트 확인
-http://localhost:${PORT}에 접근 (브라우저 사용)
+ # 2번째 터미널
+ # 위치 : chat_server
+ npm run dev
+
+ # 3번째 터미널
+ # 위치 : consumer_server
+ npm run dev
+
+ # 각각의 터미널에서 에러 발생하는지 확인
+
+ # 이후, 프로젝트 실행 확인하기
+ http://localhost:${PORT}에 접근 (브라우저 사용)
 
 ```
