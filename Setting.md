@@ -31,10 +31,17 @@
  use community_board
 
  # sql파일 실행 -> table 추가 (참조 무결성 때문에 반드시 순서대로 실행!)
- SOURCE users.sql;
- SOURCE posts.sql;
- SOURCE comments.sql;
- SOURCE refresh_tokens.sql;
+ SOURCE 1_roles.sql;
+ SOURCE 2_users.sql;
+ SOURCE 3_posts.sql;
+ SOURCE 4_comments.sql;
+ SOURCE 5_chats.sql;
+ SOURCE 6_refresh_tokens.sql;
+ SOURCE 7_oauth.sql;
+ SOURCE 8_permissions.sql;
+ SOURCE 9_role_permission.sql;
+ SOURCE 10_user_log_caategories.sql;
+ SOURCE 11_user_logs.sql;
 
  # 실제로 테이블 설치 결과 확인
  show tables;
