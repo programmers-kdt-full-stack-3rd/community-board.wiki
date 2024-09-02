@@ -48,39 +48,42 @@
 ```
 
 ### 4. 환경 변수 설정 (.env 파일 추가하기)
-
-client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가합니다.
-
+- client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가합니다.
+- server/.env
 ```sh
-# client ----
-VITE_SERVER_ADDRESS # client -> server api 요청 시 사용하는 서버 주소
-VITE_CHAT_ADDRESS # chat_server의 주소
-# server ----
 PORT # server에서 사용하는 포트번호
 
-DB_HOST = localhost
-DB_PORT # DB의 포트번호
+# DB config
+DB_HOST=localhost
+DB_PORT=3306 # DB의 포트번호
 DB_USER # server에서 DB 접근할 때 사용하는 USER ID
 DB_PSWORD # server에서 DB 접근할 때 사용하는 PASSWORD
-DB_NAME # DB 이름
+DB_NAME=community_board # DB 이름
 
-# 각 토큰 암호화, 복호화에 사용하는 시크릿 키
-ACCESS_TOKEN_KEY 
+# 각 토큰 암호화, 복호화에 사용하는 시크릿 키 (아무거나 입력해도 됨)
+ACCESS_TOKEN_KEY
 REFRESH_TOKEN_KEY
 TEMP_TOKEN_KEY
-
-# chat_server ----
-API_SERVER_ADDRESS # 메인 서버 주소
-DOCKER_HOST_IP = localhost
+```
+- client/.env
+```sh
+VITE_SERVER_ADDRESS=http://localhost:${SERVER_PORT} # client -> server api 요청 시 사용하는 서버 주소
+VITE_CHAT_ADDRESS=http://localhost:3000 # chat_server의 주소
+```
+- chat_server/.env
+```sh
+API_SERVER_ADDRESS=http://localhost:${SERVER_PORT} # 메인 서버 주소
+DOCKER_HOST_IP=localhost
 REDIS_PORT=6379
 KAFKA_PORT_1=9092
 KAFKA_PORT_2=9093
 KAFKA_PORT_3=9094
 CHAT_PORT # 채팅 서버 포트
 HTTP_PORT # 메인 서버 포트
-
-# consumer_server
-API_SERVER_ADDRESS
+```
+- consumer_server
+```sh
+API_SERVER_ADDRESS=http://localhost:${SERVER_PORT}
 DOCKER_HOST_IP=localhost
 DB_PORT=3306
 DB_USER
