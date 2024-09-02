@@ -54,9 +54,11 @@ client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가
 ```sh
 # client ----
 VITE_SERVER_ADDRESS # client -> server api 요청 시 사용하는 서버 주소
-
+VITE_CHAT_ADDRESS # chat_server의 주소
 # server ----
 PORT # server에서 사용하는 포트번호
+
+DB_HOST = localhost
 DB_PORT # DB의 포트번호
 DB_USER # server에서 DB 접근할 때 사용하는 USER ID
 DB_PSWORD # server에서 DB 접근할 때 사용하는 PASSWORD
@@ -66,6 +68,28 @@ DB_NAME # DB 이름
 ACCESS_TOKEN_KEY 
 REFRESH_TOKEN_KEY
 TEMP_TOKEN_KEY
+
+# chat_server ----
+API_SERVER_ADDRESS # 메인 서버 주소
+DOCKER_HOST_IP = localhost
+REDIS_PORT=6379
+KAFKA_PORT_1=9092
+KAFKA_PORT_2=9093
+KAFKA_PORT_3=9094
+CHAT_PORT # 채팅 서버 포트
+HTTP_PORT # 메인 서버 포트
+
+# consumer_server
+API_SERVER_ADDRESS
+DOCKER_HOST_IP=localhost
+DB_PORT=3306
+DB_USER
+DB_PSWORD
+DB_NAME=community_board
+KAFKA_PORT_1=9092
+KAFKA_PORT_2=9093
+KAFKA_PORT_3=9094
+
 ```
 
 ### 5. 프로젝트 실행 방법
@@ -79,4 +103,8 @@ server 실행 후, 해당 주소로 접속하면 client 화면을 만날 수 있
 
  # 위치 : server 디렉토리
  npm run dev # server가 실행됨
+
+# 프로젝트 확인
+http://localhost:${PORT}에 접근 (브라우저 사용)
+
 ```
