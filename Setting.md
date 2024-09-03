@@ -49,7 +49,7 @@
 
 ### 4. 환경 변수 설정 (.env 파일 추가하기)
 - client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가합니다.
-- server/.env
+- server/.env (OAuth 관련 환경 변수는 [OAuth(소셜 로그인) 서비스별 초기 설정](OAuth(소셜-로그인)-서비스별-초기-설정) 문서 참고)
 ```sh
 PORT # server에서 사용하는 포트번호
 
@@ -64,6 +64,14 @@ DB_NAME=community_board # DB 이름
 ACCESS_TOKEN_KEY
 REFRESH_TOKEN_KEY
 TEMP_TOKEN_KEY
+
+# OAuth(소셜 로그인) Client ID / Client Secret
+OAUTH_GOOGLE_CLIENT_ID
+OAUTH_GOOGLE_CLIENT_SECRET
+OAUTH_KAKAO_CLIENT_ID
+OAUTH_KAKAO_CLIENT_SECRET
+OAUTH_NAVER_CLIENT_ID
+OAUTH_NAVER_CLIENT_SECRET
 ```
 - client/.env
 ```sh
