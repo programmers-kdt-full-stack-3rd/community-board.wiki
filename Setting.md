@@ -6,10 +6,11 @@
  git clone https://github.com/programmers-kdt-full-stack-3rd/community-board.git
 ```
 
+<br>
+
 ### 2. package 설치
 
 프로젝트에서 사용한 패키지를 설치합니다. (최초 디렉토리는 community-board)
-
 
 ```sh
  # client, server, shared가 workspaces로 묶여있음
@@ -17,9 +18,13 @@
  (sudo) npm i
 ```
 
+<br>
+
 ### 3. DB table 추가
 
 프로젝트에서 사용하는 database, table을 추가합니다.
+
+#### 방법 1: 사용 중인 MariaDB에 직접 추가하기
 
 ```
  # community-board/server/db/sql 디렉토리에서 마리아 DB 로그인
@@ -46,6 +51,15 @@
  # 실제로 테이블 설치 결과 확인
  show tables;
 ```
+
+#### 방법 2: Docker Compose에 세팅하기
+
+```sh
+# sql 디렉토리에서
+docker-compose -f docker-compose.yaml up -d
+```
+
+<br>
 
 ### 4. 환경 변수 설정 (.env 파일 추가하기)
 - client와 server 디렉토리에 .env 파일을 생성하고 변수들을 추가합니다.
@@ -100,8 +114,10 @@ DB_NAME=community_board
 KAFKA_PORT_1=9092
 KAFKA_PORT_2=9093
 KAFKA_PORT_3=9094
-
 ```
+
+<br>
+
 ### 5. kafka 세팅
 
 - 카프카 세팅
@@ -109,6 +125,8 @@ KAFKA_PORT_3=9094
 # community_board 디렉토리에서
 docker-compose -f docker-compose.yaml up -d
 ```
+
+<br>
 
 ### 6. 프로젝트 실행 방법
 
