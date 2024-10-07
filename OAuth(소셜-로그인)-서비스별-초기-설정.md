@@ -1,8 +1,8 @@
 ## OAuth 서비스별 초기 설정
 
-`<포트번호>` 자리에는 각자 `server/.env` 파일에 적용한 번호를 기입합니다.
+`<포트번호>` 자리에는 각자 루트 디렉터리의 `.env` 파일에 적용한 번호를 기입합니다.
 
-&nbsp;
+<br>
 
 ### Kakao
 
@@ -18,7 +18,7 @@
   - Client Secret: 코드 생성 → `.env` 파일에 `OAUTH_KAKAO_CLIENT_SECRET`의 값으로 기록
   - 활성화 상태: 사용함
 
-&nbsp;
+<br>
 
 ### NAVER
 
@@ -33,7 +33,7 @@
   - Client ID: `.env` 파일에 `OAUTH_NAVER_CLIENT_ID`의 값으로 기록
   - Client Secret: `.env` 파일에 `OAUTH_NAVER_CLIENT_SECRET`의 값으로 기록
 
-&nbsp;
+<br>
 
 ### Google
 
@@ -56,9 +56,9 @@
     - 클라이언트 ID: `.env` 파일에 `OAUTH_GOOGLE_CLIENT_ID`의 값으로 기록
     - 클라이언트 보안 비밀번호: `.env` 파일에 `OAUTH_GOOGLE_CLIENT_SECRET`의 값으로 기록
 
-&nbsp;
+<br>
 
-## 환경 변수 설정 (`server/.env`)
+## 환경 변수 설정 (`.env`)
 
 **Client Secret은 외부로 노출되면 안 됩니다.** Client ID는 로그인 URL 등으로 노출될 수 있으나 정상입니다.
 
